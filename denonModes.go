@@ -21,7 +21,7 @@ func main() {
 	mux.HandleFunc("/music", musicHandler)
 	mux.HandleFunc("/game", gameHandler)
 	mux.HandleFunc("/tv", tvHandler)
-	mux.HandleFunc("/roku/{command}",rokuHandler)
+	mux.HandleFunc("/roku/{command}", rokuHandler)
 	mux.HandleFunc("/network", networkHandler)
 	mux.HandleFunc("/cursor/{cursor}", cursorHandler)
 	mux.HandleFunc("/menu/{state}", menuHandler)
@@ -55,7 +55,7 @@ func (d *DirectHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 func rokuHandler(w http.ResponseWriter, r *http.Request) {
 	cmd := strings.ToLower(r.PathValue("command"))
 	sendCMD := ""
-	switch cmd{
+	switch cmd {
 	case "poweron":
 		sendCMD = "keypress/PowerOn"
 	case "power":
@@ -89,17 +89,17 @@ func rokuHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	url := "http://192.168.67.149:8060/" + sendCMD //TODO: Magic Number
-	resp, err := http.Post(url,"application/json",bytes.NewBuffer(nil))
+	resp, err := http.Post(url, "application/json", bytes.NewBuffer(nil))
 	if err != nil {
 		msg := fmt.Sprintf("Error: %s", err)
 		fmt.Println(msg)
-		fmt.Fprintf(w,msg)
+		fmt.Fprintf(w, msg)
 		return
 	}
 	defer resp.Body.Close()
 	fmt.Println("Response code:", resp.Status)
-	fmt.Fprintf(w,"Response code: %s", resp.Status)
-	}
+	fmt.Fprintf(w, "Response code: %s", resp.Status)
+}
 func inputHandler(w http.ResponseWriter, r *http.Request) {
 	con := avrConnect()
 	defer con.Close()
@@ -178,11 +178,11 @@ func dolbyHandler(w http.ResponseWriter, r *http.Request) {
 func gameHandler(w http.ResponseWriter, r *http.Request) {
 	con := avrConnect()
 	defer con.Close()
-	r.SetPathValue("command","poweron")
+	r.SetPathValue("command", "poweron")
 	rokuHandler(w, r)
 	time.Sleep(5 * time.Second)
-	r.SetPathValue("command","avr")
-	rokuHandler(w,r)
+	r.SetPathValue("command", "avr")
+	rokuHandler(w, r)
 	time.Sleep(5 * time.Second)
 	w.Write([]byte("GameMode Activated"))
 	sendCommand([]byte("SIGAME\r"), con)
@@ -191,10 +191,10 @@ func gameHandler(w http.ResponseWriter, r *http.Request) {
 func networkHandler(w http.ResponseWriter, r *http.Request) {
 	con := avrConnect()
 	defer con.Close()
-	r.SetPathValue("command","poweron")
+	r.SetPathValue("command", "poweron")
 	rokuHandler(w, r)
 	time.Sleep(5 * time.Second)
-	r.SetPathValue("command","avr")
+	r.SetPathValue("command", "avr")
 	rokuHandler(w, r)
 	time.Sleep(5 * time.Second)
 	sendCommand([]byte("SINET\r"), con)
@@ -214,7 +214,7 @@ func volHandler(w http.ResponseWriter, r *http.Request) {
 		param = strings.ReplaceAll(param, "+", "")
 		adjustment, err := strconv.Atoi(param)
 		if err != nil {
-			msg := fmt.Sprintf("Unable to parse to int: ", param)
+			msg := fmt.Sprintf("Unable to parse to int: %s", param)
 			w.Write([]byte(msg))
 			return
 		}
@@ -224,7 +224,7 @@ func volHandler(w http.ResponseWriter, r *http.Request) {
 		param = strings.ReplaceAll(param, "-", "")
 		adjustment, err := strconv.Atoi(param)
 		if err != nil {
-			msg := fmt.Sprintf("Unable to parse to int: ", param)
+			msg := fmt.Sprintf("Unable to parse to int: %s", param)
 			w.Write([]byte(msg))
 			return
 		}
@@ -232,7 +232,7 @@ func volHandler(w http.ResponseWriter, r *http.Request) {
 	} else {
 		adjustment, err := strconv.Atoi(param)
 		if err != nil {
-			msg := fmt.Sprintf("Unable to parse int: ", param)
+			msg := fmt.Sprintf("Unable to parse int: %s", param)
 			w.Write([]byte(msg))
 			return
 		}

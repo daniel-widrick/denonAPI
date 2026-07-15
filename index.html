@@ -1,128 +1,212 @@
-<html>
-	<head>
-		<title>Denon AVR Interface</title>
-		<script src="https://unpkg.com/htmx.org@2.0.3"></script>
-<style>
-body {
-	background: #333;
-	color: #00AA00;
-}
-button {
-	background: #111;
-	color: #00CC00;
-	border: none;
-	padding: 10px 20px;
-	font-size: 16px;
-	font-weight: bold;
-	transition: background-color 0.3s, color 0.3s;
-}
-button:hover {
-	background-color: #222;
-	color: #fff;
-}
-.arrows {
-	text-align: center;
-	max-width: 350px;
-	border: 1px solid #122112;
-	margin: 5px;
-}
-#arrowTop, #arrowMiddle, #arrowBottom {
-	margin: 5px;
-}
-.darkGreen {
-	background-color: #007700;
-	color: #ffffff;
-}
-.remoteContainer {
-	border: 3px solid #222222;
-	display: inline-block;
-	vertical-align: top;
-}
-</style>
-	</head>
-	<body>
-		<div id="avr" class="remoteContainer">
-		<h2>AVR</h2>
-		<div id="inputs">
-			<h3>inputs</h3>
-			<button hx-get="/tv" hx-target='#log'>TV</button>
-			<button hx-get="/game" hx-target='#log'>Game</button>
-			<button hx-get="/music" hx-target='#log'>Music</button>
-			<button hx-get="/network" hx-target='#log'>Network</button>
-		</div>
-		<div id="modes">
-			<h3>Modes</h3>
-			<button hx-get="/dolbyMovie" hx-target='#log'>Movie</button>
-			<button hx-get="/stereo" hx-target='#log'>Stereo</button>
-			<button hx-get="/direct" hx-target='#log'>Direct</button>
-			<button hx-get="/dolby" hx-target='#log'>Dolby</button>
-		</div>
-		<div id="Controls">
-			<h3>Controls</h3>
-			<div class="arrows">
-				<div id="arrowVol">
-					<button hx-get="/vol/-5" hx-target='#log' hx-queue="true">Vol -</button>
-					<button hx-get="/vol/+5" hx-target='#log' hx-queue="true">Vol +</button>
-				</div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Living Room Control</title>
+    <script src="https://unpkg.com/htmx.org@2.0.3"></script>
+    <style>
+      :root {
+        --canvas: #0d1117;
+        --panel: #151b23;
+        --panel-raised: #1d2632;
+        --border: #2b3848;
+        --text: #e6edf3;
+        --muted: #93a4b8;
+        --accent: #62d6a6;
+        --accent-dark: #153f33;
+        --focus: #77bdfb;
+        --danger: #ff8a8a;
+      }
 
-				<div id="arrowTop">
-					<button hx-get="/cursor/up" hx-target='#log'>Up</button>
-				</div>
-				<div id="arrowMiddle">
-					<button hx-get="/cursor/left" hx-target='#log'>Left</button>
-					<button hx-get="/cursor/enter" hx-target='#log'>Enter</button>
-					<button hx-get="/cursor/right" hx-target='#log'>Right</button>
-				</div>
-				<div id="arrowBottom">
-					<button hx-get="/cursor/down" hx-target='#log'>Down</button>
-				</div>
-				<div id="arrowRet">
-					<button hx-get="/menu/on" hx-swap="outerHTML">Menu</button>
-					<button hx-get="/cursor/return" hx-target='#log'>Back</button>
-					<button hx-get="/input/on" hx-swap="outerHTML">Input</button>
-				</div>
+      * { box-sizing: border-box; }
 
-			</div>
-		</div>
-		</div>
-		<div id="tv" class="remoteContainer">
-			<h2>Roku</h2>
-			<div id="topRow">
-				<h3>Main</h3>
-				<button hx-get="/roku/power" hx-target='#log'>Power</button>
-				<button hx-get="/roku/home" hx-target='#log'>Home</button>
-				<button hx-get="/roku/back" hx-target='#log'>Back</button>
-			</div>
-			<div id="rokuInputs">
-				<h3>Inputs</h3>
-				<button hx-get="/roku/AVR" hx-target='#log'>AVR</button>
-				<button hx-get="/roku/shield" hx-target='#log'>Shield</button>
-				<button hx-get="/roku/switch" hx-target='#log'>Switch</button>
-			</div>
-			<div id="rokuControls">
-				<h3>Controls</h3>
-				<div class="arrows">
-					<div>
-						<button hx-get="/roku/VolumeDown" hx-target='#log'>-</button>
-						<button hx-get="/roku/VolumeUp" hx-target='#log'>+</button>
-					</div>
-					<div>
-						<button hx-get="/roku/Up" hx-target='#log'>Up</button>
-					</div>
-					<div>
-						<button hx-get="/roku/Left" hx-target='#log'>Left</button>
-						<button hx-get="/roku/Ok" hx-target='#log'>Ok</button>
-						<button hx-get="/roku/Right" hx-target='#log'>Right</button>
-					</div>
-					<div>
-						<button hx-get="/roku/Down" hx-target='#log'>Down</button>
-					</div>
-				</div>
-			</div>
+      body {
+        background: radial-gradient(circle at top, #192432 0, var(--canvas) 45rem);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        min-height: 100vh;
+      }
 
-		</div>
-		<div id="log">Hello World</div>
+      main { margin: 0 auto; max-width: 1040px; padding: 32px 20px 48px; }
 
+      header { align-items: flex-end; display: flex; gap: 24px; justify-content: space-between; margin-bottom: 28px; }
+      h1, h2, h3, p { margin: 0; }
+      h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.04em; }
+      h1 span { color: var(--accent); }
+      .subtitle { color: var(--muted); margin-top: 7px; }
+      .badge { border: 1px solid var(--border); border-radius: 999px; color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .08em; padding: 7px 11px; text-transform: uppercase; white-space: nowrap; }
 
-	</body>
+      .status {
+        align-items: center;
+        background: rgba(21, 27, 35, .9);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        color: var(--muted);
+        display: flex;
+        font-size: .9rem;
+        gap: 10px;
+        margin-bottom: 22px;
+        min-height: 52px;
+        padding: 12px 16px;
+      }
+      .status-dot { background: var(--accent); border-radius: 50%; box-shadow: 0 0 12px var(--accent); height: 8px; width: 8px; }
+      #activity { color: var(--accent); display: none; font-weight: 600; }
+      .htmx-request #activity, #activity.htmx-request { display: inline; }
+
+      .remote-grid { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
+      .panel { background: rgba(21, 27, 35, .9); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+      .panel-head { align-items: center; background: rgba(255, 255, 255, .025); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; padding: 18px 20px; }
+      .panel-head h2 { font-size: 1.15rem; }
+      .panel-head p { color: var(--muted); font-size: .84rem; margin-top: 3px; }
+      .panel-body { display: grid; gap: 22px; padding: 20px; }
+
+      .control-group h3 { color: var(--muted); font-size: .73rem; letter-spacing: .11em; margin-bottom: 10px; text-transform: uppercase; }
+      .button-grid { display: grid; gap: 9px; grid-template-columns: repeat(2, 1fr); }
+      .button-grid.four { grid-template-columns: repeat(4, 1fr); }
+      button {
+        appearance: none;
+        background: var(--panel-raised);
+        border: 1px solid #34445a;
+        border-radius: 10px;
+        color: var(--text);
+        cursor: pointer;
+        font: inherit;
+        font-size: .92rem;
+        font-weight: 650;
+        min-height: 48px;
+        padding: 10px 12px;
+        transition: background .15s, border-color .15s, color .15s, transform .15s;
+      }
+      button:hover { background: #263447; border-color: var(--focus); }
+      button:active { transform: scale(.97); }
+      button:focus-visible { box-shadow: 0 0 0 3px rgba(119, 189, 251, .35); outline: 0; }
+      button.primary { background: var(--accent-dark); border-color: #2d9672; color: #c9ffe9; }
+      button.primary:hover { background: #1c5c49; }
+      button.darkGreen { background: #216548; border-color: var(--accent); color: white; }
+      button.power { border-color: #7b4048; color: var(--danger); }
+
+      .volume { align-items: center; display: grid; gap: 9px; grid-template-columns: 1fr 1.2fr 1fr; }
+      .volume .readout { background: #111821; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); font-size: .78rem; min-height: 48px; padding: 8px; text-align: center; }
+      .volume .readout strong { color: var(--text); display: block; font-size: .92rem; margin-top: 2px; }
+
+      .dpad { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); margin: 0 auto; max-width: 276px; }
+      .dpad button { min-width: 0; }
+      .dpad .up, .dpad .down { grid-column: 2; }
+      .dpad .left { grid-column: 1; grid-row: 2; }
+      .dpad .ok { background: #2b394b; border-color: var(--focus); grid-column: 2; grid-row: 2; }
+      .dpad .right { grid-column: 3; grid-row: 2; }
+      .dpad .down { grid-row: 3; }
+      .utility { display: grid; gap: 9px; grid-template-columns: repeat(3, 1fr); }
+
+      footer { color: var(--muted); font-size: .78rem; margin-top: 22px; text-align: center; }
+      @media (max-width: 720px) { main { padding: 22px 14px 36px; } header { align-items: flex-start; flex-direction: column; gap: 14px; } .remote-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 380px) { .button-grid.four { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Living Room <span>Control</span></h1>
+          <p class="subtitle">Denon AVR and Roku remote</p>
+        </div>
+        <div class="badge">Local network</div>
+      </header>
+
+      <div class="status" id="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Ready to send a command.</span>
+        <span id="activity" class="htmx-indicator">Sending…</span>
+      </div>
+
+      <div class="remote-grid">
+        <section class="panel" aria-labelledby="avr-title">
+          <div class="panel-head"><div><h2 id="avr-title">Denon AVR</h2><p>Source, listening mode, and on-screen controls</p></div><span>AVR</span></div>
+          <div class="panel-body">
+            <div class="control-group">
+              <h3>Source</h3>
+              <div class="button-grid four">
+                <button class="primary" hx-get="/tv" hx-target="#status-text" hx-indicator="#activity">TV</button>
+                <button class="primary" hx-get="/game" hx-target="#status-text" hx-indicator="#activity">Game</button>
+                <button hx-get="/music" hx-target="#status-text" hx-indicator="#activity">Music</button>
+                <button hx-get="/network" hx-target="#status-text" hx-indicator="#activity">Network</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <h3>Listening mode</h3>
+              <div class="button-grid four">
+                <button hx-get="/dolbyMovie" hx-target="#status-text" hx-indicator="#activity">Movie</button>
+                <button hx-get="/stereo" hx-target="#status-text" hx-indicator="#activity">Stereo</button>
+                <button hx-get="/direct" hx-target="#status-text" hx-indicator="#activity">Direct</button>
+                <button hx-get="/dolby" hx-target="#status-text" hx-indicator="#activity">Dolby</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <h3>Volume</h3>
+              <div class="volume">
+                <button hx-get="/vol/-5" hx-target="#status-text" hx-indicator="#activity">−</button>
+                <div class="readout">Adjust in steps<strong>Volume</strong></div>
+                <button hx-get="/vol/+5" hx-target="#status-text" hx-indicator="#activity">+</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <h3>On-screen navigation</h3>
+              <div class="dpad">
+                <button class="up" hx-get="/cursor/up" hx-target="#status-text">↑</button>
+                <button class="left" hx-get="/cursor/left" hx-target="#status-text">←</button>
+                <button class="ok" hx-get="/cursor/enter" hx-target="#status-text">OK</button>
+                <button class="right" hx-get="/cursor/right" hx-target="#status-text">→</button>
+                <button class="down" hx-get="/cursor/down" hx-target="#status-text">↓</button>
+              </div>
+              <div class="utility" style="margin-top: 10px">
+                <button hx-get="/menu/on" hx-swap="outerHTML">Menu</button>
+                <button hx-get="/cursor/return" hx-target="#status-text">Back</button>
+                <button hx-get="/input/on" hx-swap="outerHTML">Input</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="roku-title">
+          <div class="panel-head"><div><h2 id="roku-title">Roku</h2><p>Playback device and TV navigation</p></div><span>TV</span></div>
+          <div class="panel-body">
+            <div class="control-group">
+              <h3>Main</h3>
+              <div class="button-grid">
+                <button class="power" hx-get="/roku/power" hx-target="#status-text" hx-indicator="#activity">Power</button>
+                <button hx-get="/roku/home" hx-target="#status-text" hx-indicator="#activity">Home</button>
+                <button hx-get="/roku/back" hx-target="#status-text" hx-indicator="#activity">Back</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <h3>Inputs</h3>
+              <div class="button-grid">
+                <button hx-get="/roku/AVR" hx-target="#status-text">AVR</button>
+                <button hx-get="/roku/shield" hx-target="#status-text">Shield</button>
+                <button hx-get="/roku/switch" hx-target="#status-text">Switch</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <h3>Navigation</h3>
+              <div class="volume" style="margin-bottom: 14px">
+                <button hx-get="/roku/VolumeDown" hx-target="#status-text">−</button>
+                <div class="readout">Roku control<strong>Volume</strong></div>
+                <button hx-get="/roku/VolumeUp" hx-target="#status-text">+</button>
+              </div>
+              <div class="dpad">
+                <button class="up" hx-get="/roku/Up" hx-target="#status-text">↑</button>
+                <button class="left" hx-get="/roku/Left" hx-target="#status-text">←</button>
+                <button class="ok" hx-get="/roku/Ok" hx-target="#status-text">OK</button>
+                <button class="right" hx-get="/roku/Right" hx-target="#status-text">→</button>
+                <button class="down" hx-get="/roku/Down" hx-target="#status-text">↓</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>Commands are sent only to devices on your local network.</footer>
+    </main>
+  </body>
 </html>
