@@ -22,6 +22,9 @@ func main() {
 	mux.HandleFunc("/game", gameHandler)
 	mux.HandleFunc("/tv", tvHandler)
 	mux.HandleFunc("/roku/{command}", rokuHandler)
+	mux.HandleFunc("/shield/{command}", shieldHandler)
+	mux.HandleFunc("/shield/apps", shieldAppsHandler)
+	mux.HandleFunc("/shield/launch/{package}", shieldLaunchHandler)
 	mux.HandleFunc("/network", networkHandler)
 	mux.HandleFunc("/cursor/{cursor}", cursorHandler)
 	mux.HandleFunc("/menu/{state}", menuHandler)
@@ -98,6 +101,12 @@ func rokuHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	defer resp.Body.Close()
 	fmt.Println("Response code:", resp.Status)
+	if resp.StatusCode == http.StatusForbidden {
+		// Roku blocks control commands when "Control by mobile apps" is in
+		// Limited mode. Surface the fix rather than a bare 403.
+		fmt.Fprint(w, "Roku blocked (403): set Control by mobile apps → Network access to Permissive")
+		return
+	}
 	fmt.Fprintf(w, "Response code: %s", resp.Status)
 }
 func inputHandler(w http.ResponseWriter, r *http.Request) {

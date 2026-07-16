@@ -110,7 +110,7 @@
       <header>
         <div>
           <h1>Living Room <span>Control</span></h1>
-          <p class="subtitle">Denon AVR and Roku remote</p>
+          <p class="subtitle">Denon AVR, Roku, and Shield remote</p>
         </div>
         <div class="badge">Local network</div>
       </header>
@@ -201,6 +201,42 @@
                 <button class="ok" hx-get="/roku/Ok" hx-target="#status-text">OK</button>
                 <button class="right" hx-get="/roku/Right" hx-target="#status-text">→</button>
                 <button class="down" hx-get="/roku/Down" hx-target="#status-text">↓</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="shield-title" style="grid-column: 1 / -1">
+          <div class="panel-head"><div><h2 id="shield-title">NVIDIA Shield</h2><p>Android TV control over ADB</p></div><span>ATV</span></div>
+          <div class="panel-body">
+            <div class="control-group">
+              <h3>Main</h3>
+              <div class="button-grid four">
+                <button class="power" hx-get="/shield/power" hx-target="#status-text" hx-indicator="#activity">Power</button>
+                <button hx-get="/shield/home" hx-target="#status-text" hx-indicator="#activity">Home</button>
+                <button hx-get="/shield/back" hx-target="#status-text" hx-indicator="#activity">Back</button>
+                <button hx-get="/shield/playpause" hx-target="#status-text" hx-indicator="#activity">Play/Pause</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <h3>Apps</h3>
+              <div class="button-grid" id="shield-apps" style="grid-template-columns: repeat(auto-fill, minmax(116px, 1fr))" hx-get="/shield/apps" hx-trigger="load" hx-indicator="#activity">
+                <span style="color: var(--muted)">Loading apps…</span>
+              </div>
+            </div>
+            <div class="control-group">
+              <h3>Navigation</h3>
+              <div class="volume" style="margin-bottom: 14px">
+                <button hx-get="/shield/volumedown" hx-target="#status-text">−</button>
+                <div class="readout">Shield control<strong>Volume</strong></div>
+                <button hx-get="/shield/volumeup" hx-target="#status-text">+</button>
+              </div>
+              <div class="dpad">
+                <button class="up" hx-get="/shield/up" hx-target="#status-text">↑</button>
+                <button class="left" hx-get="/shield/left" hx-target="#status-text">←</button>
+                <button class="ok" hx-get="/shield/ok" hx-target="#status-text">OK</button>
+                <button class="right" hx-get="/shield/right" hx-target="#status-text">→</button>
+                <button class="down" hx-get="/shield/down" hx-target="#status-text">↓</button>
               </div>
             </div>
           </div>

@@ -6,3 +6,11 @@ services:
     build:
       context: .
     restart: always
+    environment:
+      - ADB_KEY_PATH=/data/adbkey
+      - SHIELD_ADDR=192.168.67.145:5555
+    volumes:
+      # Reuse the host's already-authorized adb key so the Shield never prompts.
+      # If deploying on a host without one, drop this line and mount a writable
+      # named volume at /data instead; the app will generate a key (prompts once).
+      - ${HOME}/.android/adbkey:/data/adbkey:ro
